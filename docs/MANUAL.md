@@ -709,6 +709,11 @@ the stock firmware back with M-UPGRADE. Press PLAY to try starting DWNLO normall
 safe mode fails twice, the FM-1 drops into the chip's own update mode, and only the rescue below
 can reach it.
 
+**Newer FM-1s:** units sold since autumn 2026 have a different memory chip (a UC25HQ80) and a
+screen that needs M-VAVE's own setup. DWNLO 0.1.1-beta and later handle both. On 0.1-beta such a unit
+starts but can't save or install anything; hold OCT- and OCT+ until the screen goes black, then run
+the rescue below to get back to the stock firmware.
+
 ### Recovering an FM-1 that won't start
 
 An FM-1 that keeps crashing starts in safe mode (above). If it's stuck beyond that, a script can
@@ -729,8 +734,9 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/jeffwebb-to/dwnlo/main/t
 4. Type **yes** and press Return. Don't unplug anything until it says it's restarting the FM-1.
    The FM-1 then starts into its original firmware, and you can install DWNLO again from there.
 
-The script downloads M-VAVE's FM-1 V15 firmware and JieLi's flash loader, and checks both against
-known fingerprints. It writes only the firmware area of the memory, never the bootloader or the
+The script downloads M-VAVE's FM-1 firmware (V16, and V15 from the Internet Archive) and JieLi's
+flash loader, and checks them against known fingerprints. It writes the version whose bootloader the
+FM-1 already has. It writes only the firmware area of the memory, never the bootloader or the
 FM-1's own settings, and checks everything it writes. Running it again is always safe. If the FM-1
 never shows up at all, Felucca's [FM-1-transporter](https://github.com/kurogedelic/FM-1-transporter)
 (a small RP2040 board wired to the USB lines) can still reach it.
